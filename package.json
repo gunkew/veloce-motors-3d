@@ -1,0 +1,14 @@
+{
+  "name": "veloce-motors-3d",
+  "version": "1.0.0",
+  "description": "Concessionária Digital 3D Interativa (WebGL Three.js), Comparador 1:1 em Escala Real e Módulo Comercial (PDV & CRM)",
+  "main": "index.html",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File ./server.ps1",
+    "dev": "powershell -ExecutionPolicy Bypass -File ./server.ps1"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloce Motors 3D | Concessionária Digital, Comparador & Módulo de Vendas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Cabeçalho Principal -->
+  <header class="top-navbar no-print">
+    <div class="container navbar-inner">
+      <button type="button" class="brand-logo" data-nav="catalog" aria-label="Ir para o início">
+        <span class="brand-emblem">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 20L10 9h12l6 11H4z" />
+            <circle cx="9.5" cy="21" r="3" />
+            <circle cx="22.5" cy="21" r="3" />
+            <path d="M12 14h8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VELOCE</strong><span>MOTORS 3D</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navegação Principal">
+        <button type="button" class="nav-btn active" data-nav="catalog">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Vitrine & Estoque
+        </button>
+        <button type="button" class="nav-btn" data-nav="showroom">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Showroom 3D
+        </button>
+        <button type="button" class="nav-btn" data-nav="compare">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/><path d="M12 14v8"/><path d="M8 18h8"/></svg>
+          Comparador
+          <span id="nav-compare-badge" class="nav-badge">2</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="sales">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Módulo de Vendas
+          <span class="nav-badge accent">PDV & CRM</span>
+        </button>
+      </nav>
+
+      <div class="navbar-status" id="header-stock-summary">
+        <span class="pulse-dot"></span>
+        <span>Estoque ativo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main no-print">
+    <!-- ================================================================== -->
+    <!-- VIEW 1: CATÁLOGO & VITRINE PRINCIPAL                               -->
+    <!-- ================================================================== -->
+    <section id="view-catalog" class="app-view active">
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="pill-spark"></span>
+              Showroom Interativo WebGL • Escala Real 1:1
+            </div>
+            <h1>Experimente, Compare e Compre seu Próximo Veículo em <span class="text-gradient">3D Real</span>.</h1>
+            <p class="hero-lead">
+              Explore cada detalhe em 360°, abra as portas, acenda os faróis, compare dimensões lado a lado em escala real e feche negócio no Módulo de Vendas integrado.
+            </p>
+
+            <div class="hero-quick-cars" id="hero-car-pills" aria-label="Destaque no palco 3D"></div>
+
+            <div class="hero-actions">
+              <button type="button" id="btn-hero-open-showroom" class="btn btn-primary btn-lg">
+                Explorar no Estúdio 3D
+              </button>
+              <button type="button" id="btn-hero-open-compare" class="btn btn-glass btn-lg">
+                Comparar Veículos
+              </button>
+              <button type="button" id="btn-hero-open-sales" class="btn btn-outline btn-lg">
+                Ir ao Módulo de Vendas
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stage-card">
+            <div class="hero-stage-top">
+              <div>
+                <span class="stage-tag">PALCO 3D INTERATIVO • ARRASTE PARA GIRAR</span>
+                <h2 id="hero-stage-title">Porsche 911 Carrera S</h2>
+              </div>
+              <span id="hero-stage-price" class="stage-price">R$ 1.089.000</span>
+            </div>
+            <div id="hero-3d-stage" class="hero-3d-viewport"></div>
+            <div id="hero-car-telemetry" class="hero-telemetry-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Pesquisa e Filtros do Catálogo -->
+      <div class="container catalog-section">
+        <div class="section-head">
+          <div>
+            <h2>Estoque Disponível para Pronta Entrega</h2>
+            <p>Selecione veículos para inspecionar em 3D, colocar lado a lado no comparador ou iniciar uma proposta comercial.</p>
+          </div>
+          <span id="catalog-count-label" class="results-counter">8 veículos encontrados</span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" placeholder="Buscar por marca, modelo ou motor (ex: Porsche, BYD, V6, Turbo)..." />
+          </div>
+
+          <div class="category-pills" id="category-pills">
+            <button type="button" class="filter-pill active" data-cat="Todos">Todos</button>
+            <button type="button" class="filter-pill" data-cat="Esportivo">Esportivos</button>
+            <button type="button" class="filter-pill" data-cat="SUV">SUVs</button>
+            <button type="button" class="filter-pill" data-cat="Elétrico">Elétricos</button>
+            <button type="button" class="filter-pill" data-cat="Híbrido">Híbridos</button>
+            <button type="button" class="filter-pill" data-cat="Picape">Picapes</button>
+          </div>
+
+          <div class="toolbar-selects">
+            <select id="price-filter" aria-label="Faixa de preço">
+              <option value="all">Todas as faixas de valor</option>
+              <option value="up350">Até R$ 350.000</option>
+              <option value="350to600">R$ 350.000 a R$ 600.000</option>
+              <option value="above600">Acima de R$ 600.000</option>
+            </select>
+
+            <select id="sort-select" aria-label="Ordenar veículos">
+              <option value="featured">Ordenar: Destaques</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="power-desc">Maior Potência (cv)</option>
+              <option value="accel-asc">Mais Rápido (0-100 km/h)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: SHOWROOM 3D INTERATIVO 360°                                -->
+    <!-- ================================================================== -->
+    <section id="view-showroom" class="app-view">
+      <div class="container showroom-wrapper">
+        <div class="showroom-selector-bar" id="showroom-car-strip"></div>
+
+        <div class="showroom-layout">
+          <div class="showroom-stage-panel">
+            <div class="sr-stage-header">
+              <div>
+                <div class="sr-badges-row">
+                  <span id="sr-car-category" class="badge-chip">Esportivo</span>
+                  <span id="sr-car-stock" class="badge-chip stock">Em estoque</span>
+                </div>
+                <h2 id="sr-car-title">Porsche 911 Carrera S</h2>
+                <p id="sr-car-subtitle">3.0 Biturbo PDK Coupé • 2026/2026</p>
+              </div>
+
+              <div class="sr-env-switcher" id="sr-env-buttons" role="group" aria-label="Ambiente de iluminação">
+                <button type="button" class="env-btn active" data-env="dark">Estúdio Dark</button>
+                <button type="button" class="env-btn" data-env="light">Showroom Clean</button>
+                <button type="button" class="env-btn" data-env="cyber">Cyber Neon</button>
+              </div>
+            </div>
+
+            <!-- Viewport WebGL 3D Principal -->
+            <div id="showroom-3d-stage" class="showroom-3d-viewport"></div>
+
+            <!-- Controles Interativos do Carro e Câmera -->
+            <div class="sr-controls-dock">
+              <div class="sr-cam-group" id="sr-cam-buttons">
+                <span class="dock-label">Câmeras:</span>
+                <button type="button" class="dock-btn active" data-cam="front34">3/4 Frontal</button>
+                <button type="button" class="dock-btn" data-cam="side">Perfil</button>
+                <button type="button" class="dock-btn" data-cam="rear34">Traseira</button>
+                <button type="button" class="dock-btn" data-cam="top">Topo</button>
+                <button type="button" class="dock-btn" data-cam="wheel">Rodas & Freios</button>
+                <button type="button" class="dock-btn" data-cam="cockpit">Cockpit</button>
+              </div>
+
+              <div class="sr-actions-group">
+                <button type="button" id="btn-sr-doors" class="action-toggle-btn">
+                  Abrir Portas
+                </button>
+                <button type="button" id="btn-sr-lights" class="action-toggle-btn active">
+                  Faróis LED: ON
+                </button>
+                <button type="button" id="btn-sr-wheels" class="action-toggle-btn">
+                  Modo Pista (Rodas)
+                </button>
+                <button type="button" id="btn-sr-autorotate" class="action-toggle-btn">
+                  Giro 360°
+                </button>
+                <button type="button" id="btn-sr-hotspots" class="action-toggle-btn active">
+                  Pontos Técnicos
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Lateral de Customização e Compra -->
+          <aside class="showroom-sidebar">
+            <div class="sr-price-box">
+              <span class="price-caption">Valor sugerido à vista</span>
+              <strong id="sr-price-display" class="sr-big-price">R$ 1.089.000</strong>
+              <span id="sr-installment-hint" class="price-sub">ou entrada + 48x no CDC</span>
+            </div>
+
+            <div class="config-block">
+              <div class="config-label-row">
+                <span>Pintura Automotiva Clearcoat</span>
+                <strong id="sr-selected-color-name">Vermelho Rosso Corsa</strong>
+              </div>
+              <div id="sr-color-swatches" class="swatch-row"></div>
+            </div>
+
+            <div class="config-block">
+              <div class="config-label-row">
+                <span>Acabamento das Rodas</span>
+                <strong id="sr-selected-wheel-name">Grafite Acetinado</strong>
+              </div>
+              <div id="sr-wheel-swatches" class="swatch-row wheels"></div>
+            </div>
+
+            <div id="sr-specs-mini" class="sr-specs-grid"></div>
+
+            <div class="config-block">
+              <span class="block-subtitle">Equipamentos de Destaque</span>
+              <ul id="sr-features-list" class="sr-features-list"></ul>
+            </div>
+
+            <div class="sr-cta-stack">
+              <button type="button" id="btn-sr-buy-now" class="btn btn-primary btn-block btn-lg">
+                Comprar / Simular esta Configuração
+              </button>
+              <button type="button" id="btn-sr-add-compare" class="btn btn-glass btn-block">
+                + Adicionar ao Comparador
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: TELA DE COMPARAÇÃO DE VEÍCULOS (TABELA + ARENA 3D 1:1)     -->
+    <!-- ================================================================== -->
+    <section id="view-compare" class="app-view">
+      <div class="container compare-wrapper">
+        <div class="compare-header">
+          <div>
+            <span class="eyebrow-pill">Comparativo Técnico & Dimensional em Escala Real</span>
+            <h2>Comparador Inteligente de Veículos</h2>
+            <p>Analise até 3 veículos lado a lado no mesmo palco 3D calibrado em metros, compare desempenho e identifique a melhor compra.</p>
+          </div>
+
+          <div class="compare-presets" id="compare-presets">
+            <span class="preset-caption">Cenários rápidos:</span>
+            <button type="button" class="chip-btn" data-preset="porsche-911-carrera-s,bmw-m3-competition,byd-seal-awd">
+              Duelo Esportivos
+            </button>
+            <button type="button" class="chip-btn" data-preset="porsche-cayenne-coupe,jeep-commander-hurricane,byd-song-plus-premium">
+              Trio de SUVs
+            </button>
+            <button type="button" class="chip-btn" data-preset="ford-ranger-raptor,porsche-911-carrera-s,vw-golf-gti-mk8">
+              Contraste de Escala 3D
+            </button>
+          </div>
+        </div>
+
+        <!-- Seletores das Colunas Comparadas -->
+        <div id="compare-slot-selectors" class="compare-selectors-grid"></div>
+
+        <!-- Arena 3D Comparativa 1:1 -->
+        <div class="compare-3d-card">
+          <div class="compare-3d-topbar">
+            <div>
+              <strong>Arena Comparativa 3D em Escala Real (1 quadrado no piso = 1 metro)</strong>
+              <span>Arraste para girar os veículos juntos e comparar comprimento, largura e altura reais.</span>
+            </div>
+            <div class="cmp-cam-bar" id="cmp-cam-buttons">
+              <button type="button" class="dock-btn active" data-cmpcam="front">Frente Lado a Lado</button>
+              <button type="button" class="dock-btn" data-cmpcam="side">Perfil (Comprimento)</button>
+              <button type="button" class="dock-btn" data-cmpcam="rear">Traseira</button>
+              <button type="button" class="dock-btn" data-cmpcam="top">Vista Aérea</button>
+              <button type="button" id="btn-cmp-autorotate" class="dock-btn">Auto-Giro</button>
+            </div>
+          </div>
+          <div id="compare-3d-stage" class="compare-3d-viewport"></div>
+        </div>
+
+        <!-- Barras de Pontuação Comparativa e Filtros de Tabela -->
+        <div class="compare-controls-bar">
+          <h3>Ficha Técnica & Indicadores Lado a Lado</h3>
+          <div class="compare-toggles">
+            <label class="switch-label">
+              <input type="checkbox" id="chk-diff-only" />
+              <span>Mostrar apenas itens diferentes</span>
+            </label>
+            <label class="switch-label">
+              <input type="checkbox" id="chk-show-winners" checked />
+              <span>Destacar vencedor por categoria (★)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="compare-scores-section" class="compare-scores-card"></div>
+
+        <div id="compare-table-wrapper" class="compare-table-container"></div>
+
+        <!-- Veredito Automático de Compra -->
+        <div class="verdict-section">
+          <h3>Diagnóstico & Recomendação Automática de Perfil</h3>
+          <div id="compare-verdict-grid" class="verdict-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: MÓDULO DE VENDAS COMPLETO (PDV CHECKOUT + PAINEL CRM)      -->
+    <!-- ================================================================== -->
+    <section id="view-sales" class="app-view">
+      <div class="container sales-wrapper">
+        <div class="sales-header">
+          <div>
+            <span class="eyebrow-pill">Módulo Comercial Integrado • Checkout, Financiamento, Troca & ERP</span>
+            <h2>Central de Vendas & Faturamento Veloce</h2>
+          </div>
+
+          <div class="sales-subtabs">
+            <button type="button" id="tab-btn-pdv" class="subtab-btn active">
+              Nova Venda / Simulador (PDV)
+            </button>
+            <button type="button" id="tab-btn-crm" class="subtab-btn">
+              Gestão Comercial, Pedidos & Estoque
+              <span id="crm-orders-count" class="nav-badge">4</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 4A: NOVA VENDA / CHECKOUT & SIMULADOR FINANCEIRO -->
+        <div id="sales-pdv-panel" class="sales-subpanel active">
+          <form id="sales-form" class="sales-pdv-grid" novalidate>
+            <div class="sales-form-column">
+              <!-- Bloco 1: Veículo e Personalização -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="step-num">1</span>
+                  <div>
+                    <h3>Veículo, Cor e Configuração</h3>
+                    <p>Sincronizado automaticamente com o Estoque e o Showroom 3D.</p>
+                  </div>
+                  <button type="button" id="btn-sale-preview-3d" class="btn btn-glass btn-sm">
+                    Inspecionar em 3D
+                  </button>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field-group">
+                    <label for="sale-vehicle-select">Modelo em Estoque *</label>
+                    <select id="sale-vehicle-select" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="sale-color-select">Pintura Metálica *</label>
+                    <select id="sale-color-select"></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="sale-wheel-select">Rodas *</label>
+                    <select id="sale-wheel-select"></select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloco 2: Pacotes Opcionais e Proteções -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="step-num">2</span>
+                  <div>
+                    <h3>Opcionais, Seguro & Proteção de Concessionária</h3>
+                    <p>Agregue serviços e acessórios diretamente na proposta comercial.</p>
+                  </div>
+                </div>
+                <div id="sale-optionals-list" class="optionals-checklist"></div>
+              </div>
+
+              <!-- Bloco 3: Avaliação de Seminovo na Troca -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="step-num">3</span>
+                  <div class="flex-grow">
+                    <h3>Avaliação de Veículo Usado na Troca</h3>
+                    <p>Abatimento imediato do seminovo no saldo devedor da compra.</p>
+                  </div>
+                  <label class="switch-label">
+                    <input type="checkbox" id="chk-include-tradein" />
+                    <span>Incluir carro na troca</span>
+                  </label>
+                </div>
+
+                <div id="tradein-fields" class="tradein-box hidden">
+                  <div class="form-grid-3">
+                    <div class="field-group">
+                      <label for="tradein-model">Marca e Modelo do Usado</label>
+                      <input type="text" id="tradein-model" placeholder="Ex: Toyota Corolla XEi 2.0" />
+                    </div>
+                    <div class="field-group">
+                      <label for="tradein-year">Ano Modelo</label>
+                      <input type="number" id="tradein-year" min="2010" max="2026" value="2022" />
+                    </div>
+                    <div class="field-group">
+                      <label for="tradein-km">Quilometragem (km)</label>
+                      <input type="number" id="tradein-km" min="0" step="1000" value="38000" />
+                    </div>
+                  </div>
+                  <div class="form-grid-3 mt-12">
+                    <div class="field-group">
+                      <label for="tradein-condition">Estado Geral de Laudo</label>
+                      <select id="tradein-condition">
+                        <option value="1.0">Excelente (Laudo Cautelar 100%)</option>
+                        <option value="0.9">Bom (Pequenos retoques estéticos)</option>
+                        <option value="0.78">Regular (Reparos / pneus necessários)</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label for="tradein-fipe">Tabela FIPE Referência (R$)</label>
+                      <input type="number" id="tradein-fipe" min="15000" step="1000" value="125000" />
+                    </div>
+                    <div class="field-group tradein-result-box">
+                      <span>Crédito Aprovado p/ Troca:</span>
+                      <strong id="tradein-evaluated-display">R$ 108.750,00</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloco 4: Modalidade de Pagamento e Simulador Financeiro -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="step-num">4</span>
+                  <div>
+                    <h3>Engenharia Financeira & Forma de Pagamento</h3>
+                    <p>Cálculo real de desconto à vista ou Tabela Price com juros de 1,19% a.m.</p>
+                  </div>
+                </div>
+
+                <div class="payment-method-cards" id="sale-payment-methods">
+                  <label class="pay-card active">
+                    <input type="radio" name="paymentMethod" value="pix" checked />
+                    <span class="pay-title">PIX / TED À Vista</span>
+                    <span class="pay-badge">5% OFF Automático</span>
+                    <small>Liquidação imediata com QR Code oficial</small>
+                  </label>
+                  <label class="pay-card">
+                    <input type="radio" name="paymentMethod" value="financing" />
+                    <span class="pay-title">Financiamento CDC</span>
+                    <span class="pay-badge">12x até 60x</span>
+                    <small>Taxa especial concessionária 1,19% a.m.</small>
+                  </label>
+                  <label class="pay-card">
+                    <input type="radio" name="paymentMethod" value="consortium" />
+                    <span class="pay-title">Carta Contemplada</span>
+                    <span class="pay-badge">Sem Juros</span>
+                    <small>Faturamento via administradora + saldo</small>
+                  </label>
+                </div>
+
+                <!-- Simulador CDC (visível ao selecionar Financiamento) -->
+                <div id="financing-simulator-box" class="financing-box hidden">
+                  <div class="form-grid-2">
+                    <div class="field-group">
+                      <label for="fin-downpayment-pct">
+                        Percentual de Entrada: <strong id="fin-downpayment-label">30%</strong>
+                      </label>
+                      <input type="range" id="fin-downpayment-pct" min="20" max="80" step="5" value="30" />
+                      <small id="fin-downpayment-val" class="field-hint">Entrada: R$ 90.000,00</small>
+                    </div>
+                    <div class="field-group">
+                      <label for="fin-installments">Prazo de Financiamento</label>
+                      <select id="fin-installments">
+                        <option value="12">12 parcelas mensais (Taxa 0,99% a.m.)</option>
+                        <option value="24">24 parcelas mensais (Taxa 1,12% a.m.)</option>
+                        <option value="36" selected>36 parcelas mensais (Taxa 1,19% a.m.)</option>
+                        <option value="48">48 parcelas mensais (Taxa 1,24% a.m.)</option>
+                        <option value="60">60 parcelas mensais (Taxa 1,29% a.m.)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="fin-parcel-highlight" class="fin-highlight-banner"></div>
+                </div>
+
+                <div class="discount-slider-row">
+                  <label for="sale-discount-pct">
+                    Desconto Comercial Adicional (Negociação Gerencial): <strong id="sale-discount-label">0%</strong>
+                  </label>
+                  <input type="range" id="sale-discount-pct" min="0" max="4" step="0.5" value="0" />
+                </div>
+              </div>
+
+              <!-- Bloco 5: Identificação do Cliente e Vendedor -->
+              <div class="form-card">
+                <div class="form-card-head">
+                  <span class="step-num">5</span>
+                  <div class="flex-grow">
+                    <h3>Dados de Faturamento do Comprador & Consultor</h3>
+                    <p>Preencha os dados para emissão imediata da Nota de Pedido e Contrato.</p>
+                  </div>
+                  <button type="button" id="btn-fill-demo-customer" class="btn btn-glass btn-sm">
+                    Preencher Cliente Exemplo
+                  </button>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="cust-name">Nome Completo / Razão Social *</label>
+                    <input type="text" id="cust-name" required placeholder="Ex: Marcos Vinícius Andrade" />
+                  </div>
+                  <div class="field-group">
+                    <label for="cust-cpf">CPF ou CNPJ *</label>
+                    <input type="text" id="cust-cpf" required maxlength="18" placeholder="000.000.000-00" />
+                  </div>
+                  <div class="field-group">
+                    <label for="cust-email">E-mail para Nota Fiscal *</label>
+                    <input type="email" id="cust-email" required placeholder="cliente@email.com.br" />
+                  </div>
+                  <div class="field-group">
+                    <label for="cust-phone">Telefone / WhatsApp *</label>
+                    <input type="text" id="cust-phone" required maxlength="15" placeholder="(11) 99999-0000" />
+                  </div>
+                  <div class="field-group">
+                    <label for="cust-city">Cidade / UF *</label>
+                    <input type="text" id="cust-city" required placeholder="São Paulo - SP" />
+                  </div>
+                  <div class="field-group">
+                    <label for="sale-seller-select">Consultor Comercial Responsável</label>
+                    <select id="sale-seller-select"></select>
+                  </div>
+                </div>
+
+                <div class="field-group mt-12">
+                  <label for="sale-delivery-select">Logística de Entrega</label>
+                  <select id="sale-delivery-select">
+                    <option value="Retirada VIP no Showroom">Retirada VIP no Showroom (Entrega Técnica + Laço)</option>
+                    <option value="Entrega em Domicílio (Prancha Fechada)">Entrega em Domicílio via Caminhão Prancha Fechada</option>
+                    <option value="Faturamento Direto Corporativo">Faturamento Direto Corporativo / Frota</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita Fixa: Resumo da Operação Comercial -->
+            <aside class="sales-summary-column">
+              <div class="sales-summary-card">
+                <div class="summary-preview-wrap">
+                  <canvas id="sale-summary-canvas" class="sale-summary-canvas"></canvas>
+                  <span id="sale-stock-indicator" class="summary-stock-pill">Em estoque</span>
+                </div>
+
+                <div class="summary-body">
+                  <span class="summary-kicker">RESUMO DA PROPOSTA COMERCIAL</span>
+                  <h3 id="sum-car-title">Porsche 911 Carrera S</h3>
+                  <p id="sum-car-config" class="summary-sub">Vermelho Rosso Corsa • Rodas Grafite</p>
+
+                  <div class="summary-lines">
+                    <div class="sum-row">
+                      <span>Valor Tabela do Veículo</span>
+                      <strong id="sum-base-price">R$ 0,00</strong>
+                    </div>
+                    <div class="sum-row">
+                      <span>Opcionais & Proteções</span>
+                      <strong id="sum-optionals-price">+ R$ 0,00</strong>
+                    </div>
+                    <div class="sum-row discount">
+                      <span>Descontos Aplicados</span>
+                      <strong id="sum-discount-price">- R$ 0,00</strong>
+                    </div>
+                    <div class="sum-row subtotal">
+                      <span>Valor Faturado (NF)</span>
+                      <strong id="sum-final-price">R$ 0,00</strong>
+                    </div>
+                    <div class="sum-row tradein" id="sum-tradein-row">
+                      <span>Crédito Seminovo na Troca</span>
+                      <strong id="sum-tradein-credit">- R$ 0,00</strong>
+                    </div>
+                  </div>
+
+                  <div class="summary-total-box">
+                    <span>Saldo Líquido a Pagar</span>
+                    <strong id="sum-net-payable">R$ 0,00</strong>
+                    <p id="sum-payment-detail">À vista via PIX</p>
+                  </div>
+
+                  <div class="commission-bar">
+                    <span>Comissão Estimada do Vendedor:</span>
+                    <strong id="sum-commission-info">R$ 0,00</strong>
+                  </div>
+
+                  <button type="submit" id="btn-submit-sale" class="btn btn-primary btn-block btn-lg">
+                    Finalizar Venda e Emitir Contrato
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </form>
+        </div>
+
+        <!-- SUB-ABA 4B: PAINEL DE GESTÃO COMERCIAL, PEDIDOS & ESTOQUE (CRM / ERP) -->
+        <div id="sales-crm-panel" class="sales-subpanel">
+          <div class="crm-top-actions">
+            <p>Acompanhe indicadores financeiros em tempo real, aprove propostas, imprima contratos e gerencie o estoque da concessionária.</p>
+            <div class="crm-action-btns">
+              <button type="button" id="btn-crm-new-sale" class="btn btn-primary btn-sm">
+                + Registrar Nova Venda
+              </button>
+              <button type="button" id="btn-reset-demo" class="btn btn-outline btn-sm">
+                Restaurar Dados de Demonstração
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPIs Executivos -->
+          <div id="crm-kpi-grid" class="crm-kpi-grid"></div>
+
+          <!-- Meta Mensal, Mix de Pagamento e Controle Rápido de Estoque -->
+          <div class="crm-analytics-grid">
+            <div class="crm-card">
+              <h3>Meta Comercial do Mês & Mix de Vendas</h3>
+              <div id="crm-goal-box" class="crm-goal-box"></div>
+              <div id="crm-payment-breakdown" class="crm-bars-list"></div>
+            </div>
+
+            <div class="crm-card">
+              <div class="crm-card-header-inline">
+                <h3>Controle de Estoque do Pátio</h3>
+                <span class="hint-text">Baixa automática a cada venda</span>
+              </div>
+              <div id="crm-stock-list" class="crm-stock-list"></div>
+            </div>
+          </div>
+
+          <!-- Tabela Completa de Vendas e Pedidos -->
+          <div class="crm-card mt-20">
+            <div class="crm-orders-toolbar">
+              <h3>Histórico de Pedidos & Faturamento</h3>
+              <div class="crm-filters">
+                <input type="text" id="crm-search-input" placeholder="Buscar pedido, cliente ou carro..." />
+                <select id="crm-status-filter" aria-label="Filtrar por status">
+                  <option value="all">Todos os Status</option>
+                  <option value="Faturado">Faturado / Concluído</option>
+                  <option value="Aprovado">Crédito Aprovado</option>
+                  <option value="Em Análise">Em Análise</option>
+                  <option value="Cancelado">Cancelado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="crm-table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Veículo & Configuração</th>
+                    <th>Valor NF / Saldo</th>
+                    <th>Pagamento</th>
+                    <th>Consultor</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra Flutuante de Comparação Rápida -->
+  <div id="floating-compare-bar" class="floating-compare-bar hidden no-print">
+    <div class="container floating-compare-inner">
+      <div class="fc-left">
+        <strong>Comparador Ativo:</strong>
+        <div id="fc-selected-chips" class="fc-chips"></div>
+      </div>
+      <div class="fc-actions">
+        <button type="button" id="btn-fc-clear" class="btn btn-outline btn-sm">Limpar</button>
+        <button type="button" id="btn-fc-open" class="btn btn-primary btn-sm">Comparar em 3D Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Contrato / Proposta / Nota de Pedido (Pronto p/ Impressão A4) -->
+  <div id="invoice-modal" class="modal-backdrop hidden">
+    <div class="invoice-modal-dialog">
+      <div class="invoice-modal-actions no-print">
+        <button type="button" id="btn-print-invoice" class="btn btn-primary btn-sm">
+          Imprimir Contrato / Salvar PDF
+        </button>
+        <button type="button" id="btn-go-crm-from-modal" class="btn btn-glass btn-sm">
+          Ver no Painel Comercial (CRM)
+        </button>
+        <button type="button" id="btn-close-invoice" class="btn btn-outline btn-sm">
+          Fechar
+        </button>
+      </div>
+      <div id="invoice-printable-area" class="invoice-paper"></div>
+    </div>
+  </div>
+
+  <!-- Notificações Toast -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <!-- Rodapé -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>VELOCE MOTORS 3D S.A.</strong>
+        <p>Plataforma Digital de Vendas Automotivas, Visualização 3D em Tempo Real e Comparativo Técnico.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-nav="catalog">Catálogo</button>
+        <button type="button" class="link-btn" data-nav="showroom">Showroom 3D</button>
+        <button type="button" class="link-btn" data-nav="compare">Comparador</button>
+        <button type="button" class="link-btn" data-nav="sales">Módulo de Vendas</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dependência Local do Motor WebGL Three.js r128 + Fallback CDN -->
+  <script src="js/vendor/three.min.js"></script>
+  <script>
+    window.VELOCE_LOAD_THREE = function (onReady) {
+      if (typeof window.THREE !== 'undefined') {
+        onReady(true);
+        return;
+      }
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          onReady(false);
+        }
+      }, 1800);
+
+      function tryLoad(urls, index) {
+        if (index >= urls.length) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            onReady(false);
+          }
+          return;
+        }
+        var s = document.createElement('script');
+        s.src = urls[index];
+        s.async = true;
+        s.onload = function () {
+          if (!settled && typeof window.THREE !== 'undefined') {
+            settled = true;
+            clearTimeout(timer);
+            onReady(true);
+          } else if (typeof window.THREE !== 'undefined' && typeof window.VELOCE_UPGRADE_TO_WEBGL === 'function') {
+            window.VELOCE_UPGRADE_TO_WEBGL();
+          }
+        };
+        s.onerror = function () {
+          tryLoad(urls, index + 1);
+        };
+        document.head.appendChild(s);
+      }
+
+      tryLoad([
+        'js/vendor/three.min.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+        'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+      ], 0);
+    };
+  </script>
+
+  <!-- Módulos da Aplicação (Compatível com abertura direta file:// e Servidor Local) -->
+  <script src="js/data.js"></script>
+  <script src="js/carBuilder3d.js"></script>
+  <script src="js/viewer3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
